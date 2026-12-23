@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="WeaponData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://weapons/weapon_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "bat"
+title = "Бита"
+hold = "bat"
+damage = 32.0
+fire_delay = 1.5
+mag = 0
+sound = "bat"
+noise = 4.0

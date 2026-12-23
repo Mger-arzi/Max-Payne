@@ -31,6 +31,8 @@ const groups = {
     for (const [k, v] of Object.entries(g.include || {})) if (!k.endsWith('.bin')) add(v.url, `textures/${p}/${path.basename(k)}`); }));
     const h = await (await fetch('https://api.polyhaven.com/files/cobblestone_street_night', { headers: UA })).json(); add(h.hdri['2k'].hdr.url, 'textures/night.hdr'); },
   async audio() { for (const f of ['amb_rain_loop_1.ogg', 'rain-gutter-loop_0.mp3', 'CoffeeBlack.ogg', 'Noire%20Crime%20Time.ogg', 'Prepared%20SFX%20Library.7z']) add(OGA + f, 'audio/' + decodeURIComponent(f).replace(/ /g, '_')); },
+  // Мелкие звуки: шаги, стекло, удары, перезарядка. Все CC0.
+  async foley() { for (const f of ['clipload1.wav', 'clipload2.wav', 'singlebullet1.wav', 'glass_breaking.wav', '10_clicks_and_switches.zip', 'sfx_breaking_and_falling.zip', '25-CC0-bang-sfx.zip', 'Fantozzi-footsteps.7z', '100-CC0-SFX_0.zip', 'reload.wav', 'shotgunsounds.zip', 'heartbeat_slow_0.wav', 'independent_nu_ljudbank-hits_and_punches.7z']) add(OGA + f, 'foley/' + f); },
   async misc() { add(OGA + 'Benelli%20M1.blend', 'weapons/benelli.blend'); add(GF + 'oswald/Oswald%5Bwght%5D.ttf', 'fonts/Oswald.ttf'); add(GF + 'pacifico/Pacifico-Regular.ttf', 'fonts/Pacifico.ttf'); add(GF + 'oswald/OFL.txt', 'fonts/Oswald-OFL.txt'); add(GF + 'pacifico/OFL.txt', 'fonts/Pacifico-OFL.txt'); },
 };
 const want = process.argv.slice(2); await Promise.all(Object.keys(groups).filter(g => !want.length || want.includes(g)).map(g => groups[g]()));

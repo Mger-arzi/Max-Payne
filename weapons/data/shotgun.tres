@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="WeaponData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://weapons/weapon_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "shotgun"
+title = "Дробовик"
+hold = "rifle"
+damage = 17.0
+pellets = 9
+spread = 0.045
+fire_delay = 0.85
+mag = 7
+reload_time = 2.4
+recoil = 0.05
+kick = 1.6
+bullet_speed = 80.0
+sound = "shot_shotgun"
+noise = 24.0
+push = 6.0

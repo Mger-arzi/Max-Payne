@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="WeaponData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://weapons/weapon_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "dual"
+title = "Два пистолета"
+hold = "dual"
+damage = 32.0
+spread = 0.016
+fire_delay = 0.095
+automatic = true
+mag = 36
+reload_time = 2.3
+recoil = 0.009
+sound = "shot_heavy"
+noise = 20.0

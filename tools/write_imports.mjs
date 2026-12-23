@@ -13,3 +13,12 @@ const anims = l => `"animations": {\n${l.map(a => `"${a}": {\n"settings/loop_mod
 write('assets/animations/combat_clips.glb', 'animation_library', 'AnimationLibrary', anims(loops) + ',\n' + node('Armature/Skeleton3D', 'clips_map'));
 const gest = 'idle_neutral_01 idle_breathe_01 idle_nervous_01 idle_angry_01 idle_look_around_01 gestic_talk_neutral_01 gestic_talk_cool gestic_talk_relaxed_01 gestic_talk_angry_01 gestic_listen_neutral_01 walk_neutral_01 walk_cool_01 run_neutral_01 work_table'.split(' ');
 write('assets/animations/gestures.glb', 'animation_library', 'AnimationLibrary', anims(gest) + ',\n' + node('Skeleton3D', 'character_map'));
+// Текстуры: сжатие для видеопамяти и мип-уровни сразу, без догадок редактора.
+import path from 'node:path';
+const walk = d => fs.readdirSync(d, { withFileTypes: true }).flatMap(e => e.isDirectory() ? walk(path.posix.join(d, e.name)) : [path.posix.join(d, e.name)]);
+const all = walk('assets');
+for (const f of all.filter(f => /\.(png|jpg)$/.test(f) && !f.startsWith('assets/ui'))) { const n = /_nor_|_normal/.test(f);
+  fs.writeFileSync(f + '.import', `[remap]\n\nimporter="texture"\nimporter_version=1\ntype="CompressedTexture2D"\n\n[deps]\n\nsource_file="res://${f}"\n\n[params]\n\ncompress/mode=2\ncompress/high_quality=false\ncompress/normal_map=${n ? 1 : 2}\nmipmaps/generate=true\nroughness/mode=${n ? 1 : 0}\nprocess/size_limit=${/props\//.test(f) ? 1024 : 0}\ndetect_3d/compress_to=0\n`); }
+// Реквизит: развёртка для запечённого света, LOD и теневые сетки.
+for (const f of all.filter(f => /assets\/(props|weapons)\/.*\.(gltf|glb)$/.test(f))) { const lm = f.includes('/props/');
+  fs.writeFileSync(f + '.import', `[remap]\n\nimporter="scene"\nimporter_version=1\ntype="PackedScene"\n\n[deps]\n\nsource_file="res://${f}"\n\n[params]\n\nmeshes/generate_lods=true\nmeshes/create_shadow_meshes=true\nmeshes/light_baking=${lm ? 2 : 1}\nmeshes/lightmap_texel_size=0.12\nanimation/import=false\n`); }

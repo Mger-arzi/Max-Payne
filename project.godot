@@ -3,13 +3,14 @@ config_version=5
 [application]
 
 config/name="Нуар-прототип"
-run/main_scene="res://scenes/main.tscn"
+run/main_scene="res://tests/arena.tscn"
 config/features=PackedStringArray("4.8", "Forward Plus")
 
 [autoload]
 
-Game="*res://scripts/game.gd"
-Sfx="*res://scripts/sfx.gd"
+Game="*res://autoload/game.gd"
+Sfx="*res://autoload/sfx.gd"
+Gfx="*res://autoload/gfx.gd"
 
 [display]
 

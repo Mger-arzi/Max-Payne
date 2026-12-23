@@ -2,6 +2,7 @@ extends Node3D
 ## Раскадровка анимаций. godot --path . res://tests/clips.tscn -- <папка> <персонаж> <клип ...>
 const COLS := 6
 func _ready() -> void:
+	Game.test_mode = true   # иначе потеря фокуса ставит игру на паузу
 	var args := OS.get_cmdline_user_args()
 	var out := args[0]
 	var who := args[1]
