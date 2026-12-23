@@ -283,10 +283,10 @@ static func _decal(parent: Node, point: Vector3, normal: Vector3, tex: Texture2D
 static func blood(parent: Node3D, pos: Vector3, dir: Vector3) -> void:
 	if not _mats.has("drop"):
 		var mesh := SphereMesh.new()
-		mesh.radius = 0.016
-		mesh.height = 0.045
-		mesh.radial_segments = 6
-		mesh.rings = 3
+		mesh.radius = 0.008
+		mesh.height = 0.034
+		mesh.radial_segments = 10
+		mesh.rings = 5
 		var m := StandardMaterial3D.new()
 		m.albedo_color = Color(0.45, 0.0, 0.01)
 		m.roughness = 0.1

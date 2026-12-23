@@ -7,7 +7,7 @@ const FILE := "user://settings.cfg"
 const NAMES := ["Низкое", "Среднее", "Высокое", "Ультра", "Своё"]
 const PRESETS := [
 	{"scale": 0.5, "shadows": 1, "fog": 0, "ssao": false, "ssr": false, "ssil": false, "rain": 0.3, "msaa": 0, "reflections": 0},
-	{"scale": 0.67, "shadows": 2, "fog": 1, "ssao": true, "ssr": false, "ssil": false, "rain": 0.6, "msaa": 0, "reflections": 1},
+	{"scale": 0.67, "shadows": 2, "fog": 1, "ssao": false, "ssr": false, "ssil": false, "rain": 0.6, "msaa": 0, "reflections": 1},
 	{"scale": 0.85, "shadows": 4, "fog": 2, "ssao": true, "ssr": true, "ssil": false, "rain": 1.0, "msaa": 1, "reflections": 1},
 	{"scale": 1.0, "shadows": 8, "fog": 2, "ssao": true, "ssr": true, "ssil": true, "rain": 1.0, "msaa": 2, "reflections": 1},
 ]

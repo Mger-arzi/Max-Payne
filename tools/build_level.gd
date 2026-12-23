@@ -574,7 +574,7 @@ func _bar_shell() -> void:
 	_door_leaf(door, 1.16, 2.33, tex("painted_metal_shutter", Color(0.5, 0.12, 0.1), 0.6, 0.6), true)
 	root.add_child(door)
 	# Коробка зала.
-	box(Vector3(-6, -0.2, BB), Vector3(6, 0.0, z1), floor_, true, "wood", null, "BarFloor")
+	box(Vector3(-6, -0.2, BB), Vector3(6, 0.0, BZ), floor_, true, "wood", null, "BarFloor")
 	box(Vector3(-6, H, BB), Vector3(6, H + 0.2, z1), ceil_, true, "wood", null, "BarCeiling")
 	box(Vector3(-6.3, 0, BB), Vector3(-6, H, z1), inner, true, "stone", null, "BarWest")
 	box(Vector3(6, 0, BB), Vector3(6.3, H, z1), inner, true, "stone", null, "BarEast")
@@ -747,6 +747,36 @@ func _bottle(kind: String, pos: Vector3) -> void:
 	var mi := put("wine_bottles_01", "wine_bottles_01_" + kind, Transform3D(src.transform.basis, Vector3.ZERO), d, false)
 	mi.gi_mode = GeometryInstance3D.GI_MODE_DYNAMIC
 	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	# Прозрачное стекло из набора здесь выходит белым: заменяем на тёмное бутылочное.
+	for i in mi.mesh.get_surface_count():
+		var name_ := src.mesh.surface_get_material(i).resource_name
+		if name_.contains("_glass_"):
+			mi.set_surface_override_material(i, _dark_glass(name_.get_slice("_glass_", 1)))
+		elif name_.contains("_wine_"):
+			mi.set_surface_override_material(i, _dark_glass("wine"))
+
+
+func _dark_glass(id: String) -> StandardMaterial3D:
+	var key := "bottle_" + id
+	if not _mats.has(key):
+		var m := StandardMaterial3D.new()
+		m.albedo_color = {"orange": Color(0.2, 0.075, 0.015), "yellow": Color(0.17, 0.12, 0.025), "clear": Color(0.1, 0.12, 0.12), "green": Color(0.015, 0.07, 0.03), "wine": Color(0.05, 0.006, 0.008)}.get(id, Color(0.03, 0.07, 0.04))
+		m.roughness = 0.06
+		m.metallic_specular = 0.9
+		_keep(m, key)
+	return _mats[key]
+
+
+## Перекрашивает предмет: своя копия материала с другим оттенком.
+func _tint(holder: Node3D, key: String, color: Color) -> void:
+	for mi: MeshInstance3D in holder.find_children("*", "MeshInstance3D", true, false):
+		for i in mi.mesh.get_surface_count():
+			var id := "%s_%d" % [key, i]
+			if not _mats.has(id):
+				var m := mi.mesh.surface_get_material(i).duplicate() as StandardMaterial3D
+				m.albedo_color = color
+				_keep(m, id)
+			mi.set_surface_override_material(i, _mats[id])
 
 
 func _table(pos: Vector3, yaw: float) -> void:
@@ -783,7 +813,7 @@ func _table(pos: Vector3, yaw: float) -> void:
 	for i in 2:
 		var a := yaw + PI * i + 0.3
 		var at := pos + Vector3(sin(a), 0, cos(a)) * 0.78
-		prop("painted_wooden_chair_01", at, a + PI + rng.randf_range(-0.3, 0.3), 1.0, null, false)
+		_tint(prop("painted_wooden_chair_01", at, a + PI + rng.randf_range(-0.3, 0.3), 1.0, null, false), "chair_dark", Color(0.3, 0.16, 0.09))
 		hull(at, Vector3(0.45, 0.9, 0.45), a, "wood", "Chair")
 
 
@@ -1195,6 +1225,8 @@ func _environment() -> void:
 	lm.environment_custom_color = Color(0.3, 0.42, 0.7)
 	lm.environment_custom_energy = 0.5
 	lm.max_texture_size = 2048
+	if ResourceLoader.exists("res://world/level.lmbake"):
+		lm.light_data = load("res://world/level.lmbake")   # прежний свет, пока не запечём новый
 	root.add_child(lm)
 
 

@@ -13,6 +13,18 @@ var _gone := false
 
 func _ready() -> void:
 	set_meta("surface", {"crate": "wood", "box": "wood", "bottle": "glass", "glass": "glass", "lamp": "metal", "tank": "metal"}[kind])
+	if kind == "glass":
+		# Сквозь витрину можно прыгнуть: стекло разлетается от тела.
+		var zone := Area3D.new()
+		zone.collision_layer = 0
+		zone.collision_mask = 2 | 4
+		for c in get_children():
+			if c is CollisionShape3D:
+				zone.add_child(c.duplicate())
+		add_child(zone)
+		zone.body_entered.connect(func(b: Node3D) -> void:
+			var v: Vector3 = (b as CharacterBody3D).velocity if b is CharacterBody3D else Vector3.ZERO
+			take_hit(999.0, b.global_position + Vector3.UP, v.normalized()))
 
 
 ## По этому методу пуля понимает, что крови здесь быть не должно.

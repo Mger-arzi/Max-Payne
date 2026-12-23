@@ -4,6 +4,7 @@ extends CharacterBody3D
 ## Замечает героя, поднимает своих, ищет укрытие, высовывается, обходит с фланга.
 
 signal died(enemy: Enemy)
+signal alerted_now(enemy: Enemy)
 
 enum Mode { IDLE, COVER, PEEK, PUSH, MELEE, STAGGER }
 
@@ -22,6 +23,7 @@ const KINDS := {
 @export var idle_clip := "g/idle_neutral_01"
 @export var rush := false               # сразу идёт в атаку, например из засады
 
+var dormant := false           # ждёт своей волны, на чужой шум не бежит
 var health := 115.0
 var alerted := false
 var facing := Vector3.BACK
@@ -84,7 +86,7 @@ func _ready() -> void:
 
 
 func _on_noise(pos: Vector3, radius: float) -> void:
-	if global_position.distance_to(pos) < radius:
+	if not dormant and global_position.distance_to(pos) < radius:
 		alert()
 
 
@@ -97,7 +99,13 @@ func alert() -> void:
 		_last_seen = Game.player.global_position
 	body.reset_state()
 	mode = Mode.MELEE if kind == "brute" else (Mode.PUSH if rush or kind == "shotgunner" else Mode.COVER)
+	dormant = false
+	alerted_now.emit(self)
 	Game.noise.emit(global_position, CALL_RADIUS)
+
+
+func is_dead() -> bool:
+	return _dead
 
 
 func _eye(low := false) -> Vector3:
@@ -237,6 +245,33 @@ func _walk_to(delta: float, goal: Vector3, speed: float) -> Vector3:
 	return step.normalized() * speed
 
 
+## Идёт к герою. Герой может стоять там, куда навигация не достаёт: в углу за мебелью.
+## Ближайшая к нему точка пути бывает за стеной, поэтому ищем место, откуда его видно.
+func _chase(delta: float, speed: float) -> Vector3:
+	var goal: Vector3 = Game.player.global_position
+	var near := NavigationServer3D.map_get_closest_point(agent.get_navigation_map(), goal)
+	if Vector2(near.x - goal.x, near.z - goal.z).length() < 0.7 and _clear(near + Vector3.UP, goal + Vector3.UP):
+		return _walk_to(delta, goal, speed)
+	if _lost < 0.3:
+		var flat := goal - global_position
+		flat.y = 0.0
+		return flat.normalized() * speed
+	_hunt_timer -= delta
+	if _hunt_timer <= 0.0:
+		_hunt_timer = 1.2
+		_hunt = goal
+		var best := INF
+		for c: Node3D in get_tree().get_nodes_in_group("cover"):
+			var d := c.global_position.distance_to(goal)
+			if d < best and _clear(c.global_position + Vector3.UP * 1.45, goal + Vector3.UP * 1.15):
+				best = d
+				_hunt = c.global_position
+	return _walk_to(delta, _hunt, speed)
+
+var _hunt := Vector3.ZERO
+var _hunt_timer := 0.0
+
+
 func _go_cover(delta: float) -> Vector3:
 	_cover_timer -= delta
 	if _cover_timer <= 0.0:
@@ -290,7 +325,7 @@ func _push(delta: float, sees: bool, to_player: Vector3) -> Vector3:
 	var speed: float = _k["speed"]
 	var flat := Vector3(to_player.x, 0, to_player.z)
 	if not sees or flat.length() > _k["far"]:
-		return _walk_to(delta, _last_seen if _lost < 4.0 else Game.player.global_position, speed)
+		return _walk_to(delta, _last_seen, speed) if _lost < 4.0 and _lost > 0.0 else _chase(delta, speed)
 	if randf() < delta * 1.2:
 		_strafe = [-1.0, 0.0, 1.0].pick_random()
 	var forward := flat.normalized()
@@ -378,7 +413,7 @@ func _melee(delta: float, to_player: Vector3) -> Vector3:
 		_swing = body.play_custom(["c/two_handed_horizontal_swing", "c/two_handed_overhead_slam"].pick_random(), 1.5)
 		_timer = _swing + 0.35
 		return Vector3.ZERO
-	var move := _walk_to(delta, Game.player.global_position, _k["speed"])
+	var move := _chase(delta, _k["speed"])
 	if move.length() > 0.1 and flat.length() > 2.5:
 		facing = move.normalized()
 	return move

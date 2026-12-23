@@ -28,7 +28,10 @@ var in_menu := false
 var real_delta := 0.0         # длительность кадра без учёта замедления
 var test_mode := false        # включают автотесты
 var checkpoint := 0
-var stats := {"kills": 0, "heads": 0, "shots": 0, "hits": 0, "slow": 0.0}
+var kit := []                 # оружие на момент последней точки
+var saved_stats := {}
+var skip_menu := false        # после смерти сразу в бой, без главного меню
+var stats := {"kills": 0, "heads": 0, "shots": 0, "hits": 0, "slow": 0.0, "time": 0.0}
 var player: CharacterBody3D
 ## Корень уровня: сюда попадают пули, гильзы, кровь и осколки.
 var stage: Node3D:
@@ -89,12 +92,13 @@ func reset() -> void:
 	shooters = 0
 	over = false
 	cutscene = false
+	in_menu = false
 	Engine.time_scale = 1.0
 	Sfx.set_slow(1.0)
 
 
 func reset_stats() -> void:
-	stats = {"kills": 0, "heads": 0, "shots": 0, "hits": 0, "slow": 0.0}
+	stats = {"kills": 0, "heads": 0, "shots": 0, "hits": 0, "slow": 0.0, "time": 0.0}
 
 
 ## 0 — полное замедление, 1 — обычное время.
@@ -146,7 +150,8 @@ func enemy_killed(head := false) -> void:
 	meter = minf(meter + KILL_REWARD, 100.0)
 	enemies_changed.emit(enemies_left)
 	if enemies_left <= 0 and not over:
-		cinematic = 1.8
+		# Последний в группе падает красиво.
+		cinematic = 1.4
 		bullet_time = false
 		wave_cleared.emit()
 
@@ -182,8 +187,6 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if event.is_action_pressed("pause"):
 		set_paused(not get_tree().paused)
-	elif over and not get_tree().paused and event.is_action_pressed("restart"):
-		get_tree().reload_current_scene()
 
 
 func _notification(what: int) -> void:

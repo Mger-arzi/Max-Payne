@@ -32,6 +32,10 @@ var painkillers := 3
 var dead := false
 var crouched := false
 var scripted := false          # управление у сценария
+var act_move := Vector3.ZERO   # куда идти в сцене
+var act_look := Vector3.FORWARD
+var act_clip := ""             # клип на всё тело, пусто — обычная стойка
+var prompt := ""
 var yaw := 0.0
 var pitch := -0.05
 var reloading := 0.0
@@ -235,7 +239,7 @@ func _physics_process(delta: float) -> void:
 		move_and_slide()
 		return
 	if scripted:
-		_was_floor = true
+		_act(delta)
 		return
 
 	var boost := lerpf(SLOW_BOOST, 1.0, Game.time_ratio())
@@ -250,6 +254,7 @@ func _physics_process(delta: float) -> void:
 
 	if Input.is_action_just_pressed("bullet_time") and not Game.over:
 		Game.set_bullet_time(not Game.bullet_time)
+	_interact()
 	if Input.is_action_just_pressed("heal"):
 		_heal()
 	if Input.is_action_just_pressed("crouch") and state == State.NORMAL:
@@ -313,6 +318,46 @@ func _physics_process(delta: float) -> void:
 
 	_update_weapon(own)
 	_pose(own, boost)
+
+
+## Герой в сюжетной сцене.
+func _act(delta: float) -> void:
+	prompt = ""
+	aiming = false
+	state = State.NORMAL
+	crouched = false
+	_fit_shape(delta)
+	velocity = Vector3(act_move.x, velocity.y - GRAVITY * delta, act_move.z)
+	move_and_slide()
+	body.aiming = lerpf(body.aiming, 0.0, 1.0 - exp(-delta * 8.0))
+	body.crouch = 0.0
+	if act_clip != "" and act_clip != _playing:
+		body.play_custom(act_clip)
+	_playing = act_clip
+	body.animate(delta, act_move, act_look, "custom" if act_clip != "" else "move", act_look)
+
+var _playing := ""
+
+
+func show_weapon(on: bool) -> void:
+	for w: WeaponModel in [body.weapon, body.weapon_left]:
+		if w:
+			w.visible = on
+
+
+func _interact() -> void:
+	var best: Interactable
+	var near := INF
+	# В бою мелочи вроде телефона не отвлекают.
+	var fight := get_tree().get_nodes_in_group("enemies").any(func(e: Enemy) -> bool: return e.alerted and not e.is_dead())
+	for i: Interactable in get_tree().get_nodes_in_group("interact"):
+		var d := i.global_position.distance_to(global_position + Vector3.UP * 1.2)
+		if i.active and not fight and d < i.reach and d < near and (i.global_position - camera.global_position).dot(aim_direction()) > 0.0:
+			near = d
+			best = i
+	prompt = "[E]  " + best.prompt if best else ""
+	if best and Input.is_action_just_pressed("interact"):
+		best.use()
 
 
 func _pose(own: float, boost: float) -> void:
@@ -425,7 +470,7 @@ func reload() -> void:
 
 func fire() -> void:
 	rounds -= 1
-	Game.stats["shots"] += 1
+	Game.stats["shots"] += weapon.pellets
 	_cooldown = weapon.fire_delay
 	_ready_time = 1.4
 	var from := body.muzzle_position()

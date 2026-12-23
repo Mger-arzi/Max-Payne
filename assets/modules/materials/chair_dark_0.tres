@@ -1,0 +1,19 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/props/painted_wooden_chair_01/textures/painted_wooden_chair_01_diff_1k.jpg" id="1_mjk0x"]
+[ext_resource type="Texture2D" path="res://assets/props/painted_wooden_chair_01/textures/painted_wooden_chair_01_arm_1k.jpg" id="2_7gaoj"]
+[ext_resource type="Texture2D" path="res://assets/props/painted_wooden_chair_01/textures/painted_wooden_chair_01_nor_gl_1k.jpg" id="3_cyc7j"]
+
+[resource]
+resource_name = "painted_wooden_chair_01"
+cull_mode = 2
+albedo_color = Color(0.3, 0.16, 0.09, 1)
+albedo_texture = ExtResource("1_mjk0x")
+metallic = 1.0
+metallic_texture = ExtResource("2_7gaoj")
+metallic_texture_channel = 2
+roughness_texture = ExtResource("2_7gaoj")
+roughness_texture_channel = 1
+normal_enabled = true
+normal_texture = ExtResource("3_cyc7j")
+texture_filter = 5

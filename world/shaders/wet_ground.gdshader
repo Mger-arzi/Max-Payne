@@ -42,10 +42,12 @@ void fragment() {
 	NORMAL_MAP = mix(n, flat_n, pud);
 	NORMAL_MAP_DEPTH = mix(1.0, 0.8, pud);
 	// Лужа отражает сильнее настоящей воды: так читается неон.
-	ALBEDO = mix(a * mix(1.0, 0.6, wet), vec3(0.27, 0.29, 0.33), mirror);
+	// Рассеянный свет падает от сухого края к воде без скачка, иначе по берегу идёт светлая кайма.
+	float metal = 0.9 * mirror;
+	ALBEDO = mix(a * mix(1.0, 0.6, wet), vec3(0.027, 0.029, 0.033), mirror) / (1.0 - metal);
 	ROUGHNESS = mix(arm.g * mix(1.0, 0.5, wet), 0.035, pud);
 	AO = mix(arm.r, 1.0, pud);
 	AO_LIGHT_AFFECT = 0.3;
-	METALLIC = 0.9 * mirror;
+	METALLIC = metal;
 	SPECULAR = 0.5;
 }

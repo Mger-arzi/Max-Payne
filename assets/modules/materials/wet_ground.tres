@@ -1,4 +1,4 @@
-[gd_resource type="ShaderMaterial" format=3 uid="uid://8weq53gaqj31"]
+[gd_resource type="ShaderMaterial" format=3 uid="uid://5pohs40rn000"]
 
 [ext_resource type="Shader" uid="uid://dmukxkfappvks" path="res://world/shaders/wet_ground.gdshader" id="1_2l7tu"]
 [ext_resource type="Texture2D" uid="uid://cnx0e3voclx4t" path="res://assets/textures/worn_asphalt/worn_asphalt_diff_2k.jpg" id="2_urmuh"]
@@ -23,6 +23,6 @@ shader_parameter/arm_tex = ExtResource("3_8kowq")
 shader_parameter/puddle_tex = SubResource("NoiseTexture2D_joiht")
 shader_parameter/tile = 0.36
 shader_parameter/wet = 1.0
-shader_parameter/puddles = 0.52
+shader_parameter/puddles = 0.46
 shader_parameter/rain = 1.0
 shader_parameter/tint = Color(0.62, 0.64, 0.68, 1)

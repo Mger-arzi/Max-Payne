@@ -26,19 +26,20 @@ static func material(id: String, part: String, wet := 0.0) -> StandardMaterial3D
 		m.alpha_scissor_threshold = 0.35
 		m.alpha_antialiasing_mode = BaseMaterial3D.ALPHA_ANTIALIASING_ALPHA_TO_COVERAGE
 		m.cull_mode = BaseMaterial3D.CULL_DISABLED
-		m.roughness = 0.55 - wet * 0.2
+		m.roughness = 0.75 - wet * 0.15
+		m.albedo_color = Color(1.5, 1.45, 1.4)      # пряди светлее, вровень с макушкой
 	else:
 		m.normal_enabled = true
 		m.normal_texture = load(base + "_normal.png")
 		m.roughness_texture = load(base + "_orm.png")
 		m.roughness_texture_channel = BaseMaterial3D.TEXTURE_CHANNEL_GREEN
-		m.roughness = 1.0 - wet * 0.45
+		m.roughness = 1.0 - wet * (0.2 if part == "head" else 0.45)
 		if part == "head":
 			m.subsurf_scatter_enabled = true
 			m.subsurf_scatter_strength = 0.15
 			m.subsurf_scatter_skin_mode = true
 	m.rim_enabled = true
-	m.rim = 0.15 + wet * 0.35
+	m.rim = 0.15 + wet * (0.35 if part == "body" else 0.1)
 	m.rim_tint = 0.4
 	_cache[key] = m
 	return m
