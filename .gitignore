@@ -1,3 +1,4 @@
 .godot/
 *.log
 _source/
+build/

@@ -165,7 +165,7 @@ func help() -> void:
 
 
 func credits() -> void:
-	_title("Титры", "Полный список файлов и лицензий — в CREDITS.md")
+	_title("Титры", "Полный список файлов и лицензий — в файле CREDITS рядом с игрой")
 	for r in [["Персонажи и жесты", "Microsoft Rocketbox, MIT"], ["Боевые анимации", "Mesh2Motion и Quaternius, CC0"], ["Здания, предметы, материалы", "Poly Haven, CC0"],
 		["Звуки", "авторы OpenGameArt, CC0"], ["Музыка", "GrimFrenzy «Coffee Black», CC-BY 3.0"], ["", "Alexandr Zhelanov «Noire Crime Time», CC-BY 3.0"], ["Шрифты", "Oswald, Pacifico, OFL"], ["Движок", "Godot, MIT"]]:
 		_row(r[0], Style.label(r[1], 20))

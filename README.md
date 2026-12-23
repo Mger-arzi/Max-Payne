@@ -50,4 +50,8 @@ godot --path . res://tests/bench.tscn -- 1                          скорос
 node tests/credits.mjs                                              лицензии
 ```
 
+## Собрать архив для друзей
+
+`node tools/release/build.mjs` кладёт готовый `build/Migraine-Windows.zip`.
+
 Авторы ассетов и лицензии: [CREDITS.md](CREDITS.md).

@@ -12,6 +12,9 @@ config_version=5
 
 config/name="МИГРЕНЬ"
 run/main_scene="res://ui/main.tscn"
+run/main_scene.selftest="res://tests/story.tscn"
+config/version="1.0"
+config/icon="res://icon.svg"
 config/features=PackedStringArray("4.8", "Forward Plus")
 
 [autoload]
