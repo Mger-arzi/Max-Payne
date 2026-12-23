@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[resource]
+resource_name = "wine_bottles_01_wine_light_red"
+cull_mode = 2
+albedo_color = Color(1, 0.3279092, 0.22557063, 1)
+roughness = 0.12820515
+texture_filter = 5

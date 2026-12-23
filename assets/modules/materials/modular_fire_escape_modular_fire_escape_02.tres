@@ -1,0 +1,20 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/props/modular_fire_escape/textures/modular_fire_escape_02_diff_1k.jpg" id="1_r0w0o"]
+[ext_resource type="Texture2D" path="res://assets/props/modular_fire_escape/textures/modular_fire_escape_02_arm_1k.jpg" id="2_cr8rc"]
+[ext_resource type="Texture2D" path="res://assets/props/modular_fire_escape/textures/modular_fire_escape_02_nor_gl_1k.jpg" id="3_ntvbw"]
+
+[resource]
+resource_name = "modular_fire_escape_02"
+cull_mode = 2
+albedo_color = Color(0.78, 0.78, 0.8, 1)
+albedo_texture = ExtResource("1_r0w0o")
+metallic = 1.0
+metallic_texture = ExtResource("2_cr8rc")
+metallic_texture_channel = 2
+roughness = 0.68
+roughness_texture = ExtResource("2_cr8rc")
+roughness_texture_channel = 1
+normal_enabled = true
+normal_texture = ExtResource("3_ntvbw")
+texture_filter = 5

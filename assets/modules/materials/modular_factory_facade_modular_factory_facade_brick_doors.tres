@@ -1,0 +1,20 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/props/modular_factory_facade/textures/modular_factory_facade_doors_diff_1k.jpg" id="1_3vcw6"]
+[ext_resource type="Texture2D" path="res://assets/props/modular_factory_facade/textures/modular_factory_facade_doors_arm_1k.jpg" id="2_7r1sa"]
+[ext_resource type="Texture2D" path="res://assets/props/modular_factory_facade/textures/modular_factory_facade_doors_nor_gl_1k.jpg" id="3_1spuy"]
+
+[resource]
+resource_name = "modular_factory_facade_brick_doors"
+cull_mode = 2
+albedo_color = Color(0.78, 0.78, 0.8, 1)
+albedo_texture = ExtResource("1_3vcw6")
+metallic = 1.0
+metallic_texture = ExtResource("2_7r1sa")
+metallic_texture_channel = 2
+roughness = 0.68
+roughness_texture = ExtResource("2_7r1sa")
+roughness_texture_channel = 1
+normal_enabled = true
+normal_texture = ExtResource("3_1spuy")
+texture_filter = 5

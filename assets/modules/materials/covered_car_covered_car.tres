@@ -1,0 +1,20 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/props/covered_car/textures/covered_car_diff_1k.jpg" id="1_kav3a"]
+[ext_resource type="Texture2D" path="res://assets/props/covered_car/textures/covered_car_arm_1k.jpg" id="2_isqgw"]
+[ext_resource type="Texture2D" path="res://assets/props/covered_car/textures/covered_car_nor_gl_1k.jpg" id="3_36bue"]
+
+[resource]
+resource_name = "covered_car"
+cull_mode = 2
+albedo_color = Color(0.78, 0.78, 0.8, 1)
+albedo_texture = ExtResource("1_kav3a")
+metallic = 1.0
+metallic_texture = ExtResource("2_isqgw")
+metallic_texture_channel = 2
+roughness = 0.68
+roughness_texture = ExtResource("2_isqgw")
+roughness_texture_channel = 1
+normal_enabled = true
+normal_texture = ExtResource("3_36bue")
+texture_filter = 5

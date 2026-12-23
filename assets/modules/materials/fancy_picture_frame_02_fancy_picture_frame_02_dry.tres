@@ -1,0 +1,17 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/props/fancy_picture_frame_02/textures/fancy_picture_frame_02_diff_1k.jpg" id="1_112j4"]
+[ext_resource type="Texture2D" path="res://assets/props/fancy_picture_frame_02/textures/fancy_picture_frame_02_rough_1k.jpg" id="2_023ib"]
+[ext_resource type="Texture2D" path="res://assets/props/fancy_picture_frame_02/textures/fancy_picture_frame_02_nor_gl_1k.jpg" id="3_vmioy"]
+
+[resource]
+resource_name = "fancy_picture_frame_02"
+cull_mode = 2
+albedo_texture = ExtResource("1_112j4")
+metallic_texture = ExtResource("2_023ib")
+metallic_texture_channel = 2
+roughness_texture = ExtResource("2_023ib")
+roughness_texture_channel = 1
+normal_enabled = true
+normal_texture = ExtResource("3_vmioy")
+texture_filter = 5

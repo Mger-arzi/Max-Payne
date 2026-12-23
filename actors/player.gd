@@ -94,6 +94,7 @@ func _ready() -> void:
 	camera.fov = 66.0
 	camera.near = 0.06
 	camera.far = 160.0
+	camera.cull_mask = Level.CAMERA_MASK
 	camera.current = true
 	# Слабый холодный контур, чтобы силуэт героя читался в темноте.
 	var fill := OmniLight3D.new()

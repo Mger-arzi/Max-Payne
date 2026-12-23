@@ -1,0 +1,14 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/props/wall_clock/textures/wall_clock_glass_arm_1k.jpg" id="1_4vwdh"]
+
+[resource]
+resource_name = "wall_clock_glass"
+transparency = 4
+cull_mode = 2
+albedo_color = Color(0.9063318, 0.9063318, 0.9063318, 0.4)
+metallic_texture = ExtResource("1_4vwdh")
+metallic_texture_channel = 2
+roughness_texture = ExtResource("1_4vwdh")
+roughness_texture_channel = 1
+texture_filter = 5

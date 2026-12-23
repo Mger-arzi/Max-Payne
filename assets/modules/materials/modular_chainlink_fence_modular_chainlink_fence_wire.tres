@@ -1,0 +1,23 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/props/modular_chainlink_fence/textures/modular_chainlink_fence_wire_diff_1k.jpg" id="1_6wev8"]
+[ext_resource type="Texture2D" path="res://assets/props/modular_chainlink_fence/textures/modular_chainlink_fence_wire_arm_1k.jpg" id="2_5ea63"]
+[ext_resource type="Texture2D" path="res://assets/props/modular_chainlink_fence/textures/modular_chainlink_fence_wire_nor_gl_1k.jpg" id="3_inav7"]
+
+[resource]
+resource_name = "modular_chainlink_fence_wire"
+transparency = 4
+cull_mode = 2
+albedo_color = Color(0.78, 0.78, 0.8, 1)
+albedo_texture = ExtResource("1_6wev8")
+metallic = 1.0
+metallic_texture = ExtResource("2_5ea63")
+metallic_texture_channel = 2
+roughness = 0.68
+roughness_texture = ExtResource("2_5ea63")
+roughness_texture_channel = 1
+normal_enabled = true
+normal_texture = ExtResource("3_inav7")
+uv1_scale = Vector3(4, 4, 1)
+uv1_offset = Vector3(-4, 1.0000001, 0)
+texture_filter = 5

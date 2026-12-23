@@ -1,0 +1,18 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/props/cigarette_pack/textures/cigarette_pack_diff_1k.jpg" id="1_t5c20"]
+[ext_resource type="Texture2D" path="res://assets/props/cigarette_pack/textures/cigarette_pack_arm_1k.jpg" id="2_2ufnp"]
+[ext_resource type="Texture2D" path="res://assets/props/cigarette_pack/textures/cigarette_pack_nor_gl_1k.jpg" id="3_b23or"]
+
+[resource]
+resource_name = "cigarette_pack"
+cull_mode = 2
+albedo_texture = ExtResource("1_t5c20")
+metallic = 1.0
+metallic_texture = ExtResource("2_2ufnp")
+metallic_texture_channel = 2
+roughness_texture = ExtResource("2_2ufnp")
+roughness_texture_channel = 1
+normal_enabled = true
+normal_texture = ExtResource("3_b23or")
+texture_filter = 5

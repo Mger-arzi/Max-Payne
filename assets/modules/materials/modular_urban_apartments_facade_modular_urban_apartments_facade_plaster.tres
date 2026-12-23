@@ -1,0 +1,19 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/props/modular_urban_apartments_facade/textures/modular_urban_apartments_facade_plaster_diff_1k.jpg" id="1_nr2jy"]
+[ext_resource type="Texture2D" path="res://assets/props/modular_urban_apartments_facade/textures/modular_urban_apartments_facade_plaster_arm_1k.jpg" id="2_y1lgj"]
+[ext_resource type="Texture2D" path="res://assets/props/modular_urban_apartments_facade/textures/modular_urban_apartments_facade_plaster_nor_gl_1k.jpg" id="3_cmoar"]
+
+[resource]
+resource_name = "modular_urban_apartments_facade_plaster"
+cull_mode = 2
+albedo_color = Color(0.78, 0.78, 0.8, 1)
+albedo_texture = ExtResource("1_nr2jy")
+metallic_texture = ExtResource("2_y1lgj")
+metallic_texture_channel = 2
+roughness = 0.68
+roughness_texture = ExtResource("2_y1lgj")
+roughness_texture_channel = 1
+normal_enabled = true
+normal_texture = ExtResource("3_cmoar")
+texture_filter = 5

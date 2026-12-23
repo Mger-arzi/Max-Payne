@@ -1,0 +1,18 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/old_wood_floor/old_wood_floor_diff_2k.jpg" id="1_nd71o"]
+[ext_resource type="Texture2D" path="res://assets/textures/old_wood_floor/old_wood_floor_arm_2k.jpg" id="2_6n5b5"]
+[ext_resource type="Texture2D" path="res://assets/textures/old_wood_floor/old_wood_floor_nor_gl_2k.jpg" id="3_owv8l"]
+
+[resource]
+albedo_color = Color(0.36, 0.2, 0.13, 1)
+albedo_texture = ExtResource("1_nd71o")
+roughness = 0.45
+roughness_texture = ExtResource("2_6n5b5")
+roughness_texture_channel = 1
+normal_enabled = true
+normal_texture = ExtResource("3_owv8l")
+ao_enabled = true
+ao_texture = ExtResource("2_6n5b5")
+uv1_scale = Vector3(0.7, 0.7, 1)
+texture_filter = 5

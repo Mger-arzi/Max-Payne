@@ -1,0 +1,18 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/props/sofa_02/textures/sofa_02_diff_1k.jpg" id="1_bwile"]
+[ext_resource type="Texture2D" path="res://assets/props/sofa_02/textures/sofa_02_arm_1k.jpg" id="2_f00xs"]
+[ext_resource type="Texture2D" path="res://assets/props/sofa_02/textures/sofa_02_nor_gl_1k.jpg" id="3_x3880"]
+
+[resource]
+resource_name = "sofa_02"
+cull_mode = 2
+albedo_texture = ExtResource("1_bwile")
+metallic = 1.0
+metallic_texture = ExtResource("2_f00xs")
+metallic_texture_channel = 2
+roughness_texture = ExtResource("2_f00xs")
+roughness_texture_channel = 1
+normal_enabled = true
+normal_texture = ExtResource("3_x3880")
+texture_filter = 5

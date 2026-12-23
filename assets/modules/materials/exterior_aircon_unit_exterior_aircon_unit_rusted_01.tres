@@ -1,0 +1,20 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/props/exterior_aircon_unit/textures/exterior_aircon_unit_rusted_01_diff_1k.jpg" id="1_6r6yq"]
+[ext_resource type="Texture2D" path="res://assets/props/exterior_aircon_unit/textures/exterior_aircon_unit_rusted_01_arm_1k.jpg" id="2_u50bc"]
+[ext_resource type="Texture2D" path="res://assets/props/exterior_aircon_unit/textures/exterior_aircon_unit_rusted_01_nor_gl_1k.jpg" id="3_fq15j"]
+
+[resource]
+resource_name = "exterior_aircon_unit_rusted_01"
+cull_mode = 2
+albedo_color = Color(0.78, 0.78, 0.8, 1)
+albedo_texture = ExtResource("1_6r6yq")
+metallic = 1.0
+metallic_texture = ExtResource("2_u50bc")
+metallic_texture_channel = 2
+roughness = 0.68
+roughness_texture = ExtResource("2_u50bc")
+roughness_texture_channel = 1
+normal_enabled = true
+normal_texture = ExtResource("3_fq15j")
+texture_filter = 5

@@ -1,0 +1,18 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/painted_brick/painted_brick_diff_2k.jpg" id="1_fq5so"]
+[ext_resource type="Texture2D" path="res://assets/textures/painted_brick/painted_brick_arm_2k.jpg" id="2_cojkp"]
+[ext_resource type="Texture2D" path="res://assets/textures/painted_brick/painted_brick_nor_gl_2k.jpg" id="3_8sy6h"]
+
+[resource]
+albedo_color = Color(0.42, 0.2, 0.17, 1)
+albedo_texture = ExtResource("1_fq5so")
+roughness = 0.9
+roughness_texture = ExtResource("2_cojkp")
+roughness_texture_channel = 1
+normal_enabled = true
+normal_texture = ExtResource("3_8sy6h")
+ao_enabled = true
+ao_texture = ExtResource("2_cojkp")
+uv1_scale = Vector3(0.45, 0.45, 1)
+texture_filter = 5

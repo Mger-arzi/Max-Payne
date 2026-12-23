@@ -1,0 +1,15 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/dark_brick_wall/dark_brick_wall_diff_2k.jpg" id="1_6s4vn"]
+[ext_resource type="Texture2D" path="res://assets/textures/dark_brick_wall/dark_brick_wall_nor_gl_2k.jpg" id="2_owmfp"]
+[ext_resource type="Texture2D" path="res://assets/textures/dark_brick_wall/dark_brick_wall_rough_2k.jpg" id="3_kb0rg"]
+
+[resource]
+albedo_color = Color(0.75, 0.72, 0.72, 1)
+albedo_texture = ExtResource("1_6s4vn")
+roughness = 0.6
+roughness_texture = ExtResource("3_kb0rg")
+normal_enabled = true
+normal_texture = ExtResource("2_owmfp")
+uv1_scale = Vector3(0.5, 0.5, 1)
+texture_filter = 5

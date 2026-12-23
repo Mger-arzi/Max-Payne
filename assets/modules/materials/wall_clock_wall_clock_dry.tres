@@ -1,0 +1,18 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/props/wall_clock/textures/wall_clock_diff_1k.jpg" id="1_v6xon"]
+[ext_resource type="Texture2D" path="res://assets/props/wall_clock/textures/wall_clock_arm_1k.jpg" id="2_31u2x"]
+[ext_resource type="Texture2D" path="res://assets/props/wall_clock/textures/wall_clock_nor_gl_1k.jpg" id="3_lvl6l"]
+
+[resource]
+resource_name = "wall_clock"
+cull_mode = 2
+albedo_texture = ExtResource("1_v6xon")
+metallic = 1.0
+metallic_texture = ExtResource("2_31u2x")
+metallic_texture_channel = 2
+roughness_texture = ExtResource("2_31u2x")
+roughness_texture_channel = 1
+normal_enabled = true
+normal_texture = ExtResource("3_lvl6l")
+texture_filter = 5

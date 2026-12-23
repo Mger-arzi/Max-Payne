@@ -1,0 +1,18 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/props/standing_chalkboard_01/textures/standing_chalkboard_01_board_diff_1k.jpg" id="1_rpwdo"]
+[ext_resource type="Texture2D" path="res://assets/props/standing_chalkboard_01/textures/standing_chalkboard_01_board_arm_1k.jpg" id="2_nltt5"]
+[ext_resource type="Texture2D" path="res://assets/props/standing_chalkboard_01/textures/standing_chalkboard_01_board_nor_gl_1k.jpg" id="3_q1sfx"]
+
+[resource]
+resource_name = "standing_chalkboard_01_board"
+cull_mode = 2
+albedo_texture = ExtResource("1_rpwdo")
+metallic = 1.0
+metallic_texture = ExtResource("2_nltt5")
+metallic_texture_channel = 2
+roughness_texture = ExtResource("2_nltt5")
+roughness_texture_channel = 1
+normal_enabled = true
+normal_texture = ExtResource("3_q1sfx")
+texture_filter = 5

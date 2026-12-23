@@ -1,0 +1,24 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/props/hanging_industrial_lamp/textures/hanging_industrial_lamp_diff_1k.jpg" id="1_vojtd"]
+[ext_resource type="Texture2D" path="res://assets/props/hanging_industrial_lamp/textures/hanging_industrial_lamp_emissive_1k.jpg" id="2_4qokg"]
+[ext_resource type="Texture2D" path="res://assets/props/hanging_industrial_lamp/textures/hanging_industrial_lamp_arm_1k.jpg" id="3_lg6up"]
+[ext_resource type="Texture2D" path="res://assets/props/hanging_industrial_lamp/textures/hanging_industrial_lamp_nor_gl_1k.jpg" id="4_dstuy"]
+
+[resource]
+resource_name = "hanging_industrial_lamp"
+cull_mode = 2
+albedo_texture = ExtResource("1_vojtd")
+metallic = 1.0
+metallic_texture = ExtResource("3_lg6up")
+metallic_texture_channel = 2
+roughness_texture = ExtResource("3_lg6up")
+roughness_texture_channel = 1
+emission_enabled = true
+emission = Color(1, 1, 1, 1)
+emission_energy_multiplier = 24.999998
+emission_operator = 1
+emission_texture = ExtResource("2_4qokg")
+normal_enabled = true
+normal_texture = ExtResource("4_dstuy")
+texture_filter = 5

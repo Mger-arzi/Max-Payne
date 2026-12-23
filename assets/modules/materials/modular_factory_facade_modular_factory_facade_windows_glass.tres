@@ -1,0 +1,20 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/props/modular_factory_facade/textures/modular_factory_facade_windows_diff_1k.jpg" id="1_6syu5"]
+[ext_resource type="Texture2D" path="res://assets/props/modular_factory_facade/textures/modular_factory_facade_windows_arm_1k.jpg" id="2_8731p"]
+[ext_resource type="Texture2D" path="res://assets/props/modular_factory_facade/textures/modular_factory_facade_windows_nor_gl_1k.jpg" id="3_mdref"]
+
+[resource]
+resource_name = "modular_factory_facade_windows_glass"
+transparency = 4
+cull_mode = 2
+albedo_color = Color(0.78, 0.78, 0.8, 1)
+albedo_texture = ExtResource("1_6syu5")
+metallic_texture = ExtResource("2_8731p")
+metallic_texture_channel = 2
+roughness = 0.68
+roughness_texture = ExtResource("2_8731p")
+roughness_texture_channel = 1
+normal_enabled = true
+normal_texture = ExtResource("3_mdref")
+texture_filter = 5

@@ -1,0 +1,22 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/props/wine_bottles_01/textures/wine_bottles_01_label_ftero_vinea_01_diff_1k.jpg" id="1_lkk4s"]
+[ext_resource type="Texture2D" path="res://assets/props/wine_bottles_01/textures/wine_bottles_01_label_ftero_vinea_01_arm_1k.jpg" id="2_o0v00"]
+[ext_resource type="Texture2D" path="res://assets/props/wine_bottles_01/textures/wine_bottles_01_paper_nor_gl_1k.jpg" id="3_mm0da"]
+
+[resource]
+resource_name = "wine_bottles_01_ftero_vinea_02"
+transparency = 2
+alpha_scissor_threshold = 0.5
+alpha_antialiasing_mode = 0
+cull_mode = 2
+albedo_texture = ExtResource("1_lkk4s")
+metallic = 1.0
+metallic_texture = ExtResource("2_o0v00")
+metallic_texture_channel = 2
+roughness_texture = ExtResource("2_o0v00")
+roughness_texture_channel = 1
+normal_enabled = true
+normal_scale = 0.4
+normal_texture = ExtResource("3_mm0da")
+texture_filter = 5
